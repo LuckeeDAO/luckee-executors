@@ -1,0 +1,26 @@
+[package]
+name = "proposed-executor"
+version = "0.1.0"
+edition = "2021"
+authors = ["Luckee DAO Team"]
+description = "Proposed阶段执行器"
+license = "MIT"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[features]
+library = []
+
+[dependencies]
+cosmwasm-std = { workspace = true }
+cosmwasm-storage = { workspace = true }
+cosmwasm-schema = { workspace = true }
+cw-storage-plus = { workspace = true }
+cw2 = { workspace = true }
+serde = { workspace = true }
+thiserror = { workspace = true }
+executor-interface = { path = "../../../interfaces/executor-interface" }
+
+[dev-dependencies]
+cw-multi-test = { workspace = true }

@@ -1,0 +1,60 @@
+[workspace]
+members = [
+    "contracts/executor-framework",
+    "contracts/executor-registry",
+    "contracts/phase-executors/proposed-executor",
+    "contracts/phase-executors/active-executor",
+    "contracts/phase-executors/solution-executor",
+    "contracts/phase-executors/implementation-executor",
+    "contracts/phase-executors/operation-executor",
+    "contracts/phase-executors/maintenance-executor",
+    "interfaces/executor-interface",
+    "tests/unit-tests",
+    "tests/integration-tests"
+]
+resolver = "2"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+authors = ["Luckee DAO Team"]
+description = "Luckee DAO Executors - 执行器框架和阶段执行器"
+license = "MIT"
+repository = "https://github.com/luckee-dao/luckee-executors"
+
+[workspace.dependencies]
+# CosmWasm 核心依赖
+cosmwasm-std = "1.4"
+cosmwasm-storage = "1.4"
+cosmwasm-schema = "1.4"
+cw-storage-plus = "1.2"
+cw2 = "1.1"
+
+# 序列化依赖
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+# 错误处理
+thiserror = "1.0"
+anyhow = "1.0"
+
+# 测试依赖
+cw-multi-test = "1.1"
+cosmwasm-std-testing = "1.4"
+
+# 开发依赖
+criterion = "0.5"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+
+[profile.dev]
+opt-level = 0
+debug = true
+
+[profile.test]
+opt-level = 1
+debug = true
